@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IQueue – Real-time, Optimized Queue Intelligence</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="top-nav">
+    <div class="brand">
+      <img src="images/iqueue_logo.png" alt="IQueue logo" class="logo" />
+      <div class="brand-text">
+        <span class="brand-name">IQueue</span>
+        <span class="brand-tagline">Real-time, Optimized Queue Intelligence</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <button class="nav-link active" data-target="home-view">Home</button>
+      <button class="nav-link" data-target="operations-view">Operations</button>
+      <button class="nav-link" data-target="employee-view">Employee</button>
+      <button class="nav-link" data-target="parking-view">Parking</button>
+      <button class="nav-link" data-target="sensor-view">Sensor</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME VIEW -->
+    <section id="home-view" class="view active">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>See your queues before they become a problem.</h1>
+          <p>
+            IQueue turns live sensor feeds into clear, actionable insights so airports, arenas,
+            and campuses can keep people – not lines – moving.
+          </p>
+          <div class="hero-actions">
+            <button class="primary" data-target="operations-view">View Operations Dashboard</button>
+            <button class="ghost" data-target="sensor-view">See Sensor Intelligence</button>
+          </div>
+          <dl class="hero-metrics">
+            <div>
+              <dt>30–50%</dt>
+              <dd>reduction in peak wait times (simulated)</dd>
+            </div>
+            <div>
+              <dt>&lt; 60 sec</dt>
+              <dd>time to update congestion forecasts</dd>
+            </div>
+            <div>
+              <dt>100%</dt>
+              <dd>anonymized, privacy-safe sensing</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="hero-panel">
+          <h2>Live Queue Snapshot</h2>
+          <div class="hero-stats">
+            <div>
+              <span class="label">Current wait</span>
+              <span id="home-current-wait" class="value">8 min</span>
+            </div>
+            <div>
+              <span class="label">Active lanes</span>
+              <span id="home-active-lanes" class="value">4</span>
+            </div>
+            <div>
+              <span class="label">Throughput</span>
+              <span id="home-throughput" class="value">132 / hr</span>
+            </div>
+          </div>
+          <img src="images/home_wait.png" alt="Recent wait time trend" class="chart-image" />
+          <p class="hero-hint">Auto-refreshing demo – no real data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPERATIONS VIEW -->
+    <section id="operations-view" class="view">
+      <header class="view-header">
+        <h2>Operations Manager Dashboard</h2>
+        <p>High-level control of queues, lanes, and staffing – updated every few seconds.</p>
+      </header>
+
+      <section class="grid ops-grid">
+        <article class="card span-2">
+          <h3>Wait Time Trend (last 30 min)</h3>
+          <img src="images/ops_wait.png" alt="Wait time trend chart" class="chart-image" />
+        </article>
+
+        <article class="card">
+          <h3>Throughput by Lane</h3>
+          <img src="images/ops_throughput.png" alt="Throughput by lane chart" class="chart-image" />
+        </article>
+
+        <article class="card">
+          <h3>Congestion Forecast</h3>
+          <img src="images/ops_congestion.png" alt="Congestion forecast chart" class="chart-image" />
+        </article>
+
+        <article class="card">
+          <h3>Sensor Health</h3>
+          <ul id="sensor-status" class="sensor-list">
+            <!-- Populated by JS -->
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Capacity &amp; Heatmap</h3>
+          <div class="capacity">
+            <div class="capacity-item">
+              <span>Main Security</span>
+              <div class="capacity-bar">
+                <div id="cap-main" class="capacity-fill"></div>
+              </div>
+              <span id="cap-main-label" class="capacity-label">72%</span>
+            </div>
+            <div class="capacity-item">
+              <span>PreCheck</span>
+              <div class="capacity-bar">
+                <div id="cap-pre" class="capacity-fill"></div>
+              </div>
+              <span id="cap-pre-label" class="capacity-label">44%</span>
+            </div>
+            <div class="capacity-item">
+              <span>Priority</span>
+              <div class="capacity-bar">
+                <div id="cap-priority" class="capacity-fill"></div>
+              </div>
+              <span id="cap-priority-label" class="capacity-label">58%</span>
+            </div>
+          </div>
+          <p class="small">Bars darken as utilization approaches 100%.</p>
+        </article>
+
+        <article class="card span-2 prediction">
+          <h3>AI Recommendation</h3>
+          <p id="ops-recommendation" class="prediction-text">
+            Traffic stable – no changes recommended.
+          </p>
+          <div class="prediction-meta">
+            <span>Next refresh in <span id="ops-refresh-timer">15</span>s</span>
+            <span class="pill">Simulated</span>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <!-- EMPLOYEE VIEW -->
+    <section id="employee-view" class="view">
+      <header class="view-header">
+        <h2>Employee View</h2>
+        <p>Simple, mobile-friendly instructions for frontline staff.</p>
+      </header>
+
+      <section class="employee-layout">
+        <article class="card employee-main">
+          <h3>Next Action</h3>
+          <p id="employee-instruction" class="employee-instruction">
+            Traffic flow light—maintain current staffing.
+          </p>
+          <div class="employee-timing">
+            <span>Action window: <strong id="employee-timer">–</strong></span>
+            <span class="pill pill-soft">Auto-updating</span>
+          </div>
+
+          <div class="pressure-gauge">
+            <span class="gauge-label">Queue Pressure</span>
+            <div class="gauge-bar">
+              <div id="pressure-fill" class="gauge-fill"></div>
+            </div>
+            <div class="gauge-legend">
+              <span>Low</span><span>Medium</span><span>High</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card employee-side">
+          <h3>Lane Snapshot</h3>
+          <ul id="lane-snapshot" class="lane-list">
+            <!-- Populated by JS -->
+          </ul>
+        </article>
+
+        <article class="card employee-side">
+          <h3>Quick Actions</h3>
+          <div class="quick-actions">
+            <button class="quick-btn">Call additional agent</button>
+            <button class="quick-btn">Temporarily close lane</button>
+            <button class="quick-btn">Open overflow queue</button>
+          </div>
+          <p class="small">Buttons are illustrative only – no live control.</p>
+        </article>
+      </section>
+    </section>
+
+    <!-- PARKING VIEW -->
+    <section id="parking-view" class="view">
+      <header class="view-header">
+        <h2>Consumer Parking View</h2>
+        <p>Help drivers find a spot fast with live availability and occupancy insights.</p>
+      </header>
+
+      <section class="grid parking-grid">
+        <article class="card span-2">
+          <h3>Lot A – Schematic Map</h3>
+          <div id="parking-map" class="parking-map">
+            <!-- Spots rendered with JS -->
+          </div>
+          <div class="parking-legend">
+            <span class="legend-item"><span class="dot occupied"></span>Occupied</span>
+            <span class="legend-item"><span class="dot available"></span>Available</span>
+            <span class="legend-item"><span class="dot highlighted"></span>Recommended</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Occupancy &amp; Destinations</h3>
+          <ul class="destinations">
+            <li><span>Gym</span><span id="dest-gym">–</span></li>
+            <li><span>Library</span><span id="dest-library">–</span></li>
+            <li><span>Student Center</span><span id="dest-center">–</span></li>
+          </ul>
+          <div class="filter-row">
+            <label for="lot-filter">View by lot</label>
+            <select id="lot-filter">
+              <option value="A" selected>Lot A (Main)</option>
+              <option value="B">Lot B (Overflow)</option>
+              <option value="C">Lot C (Premium)</option>
+            </select>
+          </div>
+          <p class="small">Values rotate automatically to emulate live demand.</p>
+        </article>
+
+        <article class="card">
+          <h3>Nearest Open Spot</h3>
+          <p id="nearest-spot" class="nearest-spot">
+            Calculating…
+          </p>
+          <p class="small">Based on walking distance and congestion, not just proximity.</p>
+        </article>
+      </section>
+    </section>
+
+    <!-- SENSOR VIEW -->
+    <section id="sensor-view" class="view">
+      <header class="view-header">
+        <h2>Sensor Intelligence</h2>
+        <p>Privacy-preserving LiDAR and camera fusion – no faces, no identities, just flow.</p>
+      </header>
+
+      <section class="grid sensor-grid">
+        <article class="card span-2 sensor-hero">
+          <h3>Aerial Crowd Tracking (LiDAR Point Cloud)</h3>
+          <p class="small">
+            Example of how IQueue sees a crowd from above: anonymous point clouds with bounding boxes,
+            never facial features.
+          </p>
+          <img src="images/sensor_crowd.png" alt="LiDAR-style aerial crowd tracking" class="sensor-image" />
+        </article>
+
+        <article class="card">
+          <h3>Sensor Coverage</h3>
+          <div class="coverage-diagram">
+            <div class="coverage-zone zone-a">A</div>
+            <div class="coverage-zone zone-b">B</div>
+            <div class="coverage-zone zone-c">C</div>
+            <div class="coverage-sensor s1">S1</div>
+            <div class="coverage-sensor s2">S2</div>
+          </div>
+          <p class="small">
+            Overlapping cones ensure full coverage of the queue while avoiding adjacent rest areas.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Live Sensor Metrics (Simulated)</h3>
+          <ul class="sensor-metrics">
+            <li><span>Tracked persons</span><span id="sensor-people">–</span></li>
+            <li><span>Average dwell time</span><span id="sensor-dwell">–</span></li>
+            <li><span>Data refresh</span><span id="sensor-refresh">–</span></li>
+          </ul>
+          <p class="small">
+            Data shown here is fully synthetic and for demonstration only.
+          </p>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="footer-year"></span> IQueue. Demo interface for concept illustration only.</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
